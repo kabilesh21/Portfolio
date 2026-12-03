@@ -301,17 +301,47 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
-    // INTERNSHIP EXPAND ARROW (Show 3rd Internship in Row)
+    // INTERNSHIP HORIZONTAL CAROUSEL (2 Visible, Left/Right Arrows)
     // ==========================================================================
-    const internRowWrapper = document.getElementById('internship-row-wrapper');
-    const internArrowBtn = document.getElementById('intern-arrow-btn');
+    const internTrack = document.getElementById('internship-track');
+    const internPrevBtn = document.getElementById('intern-prev-btn');
+    const internNextBtn = document.getElementById('intern-next-btn');
 
-    if (internRowWrapper && internArrowBtn) {
-        internArrowBtn.addEventListener('click', () => {
-            const isExpanded = internRowWrapper.classList.toggle('expanded');
-            internArrowBtn.setAttribute('aria-expanded', String(isExpanded));
-            internArrowBtn.setAttribute('aria-label', isExpanded ? 'Hide third internship' : 'Show third internship');
+    if (internTrack && internPrevBtn && internNextBtn) {
+        let internIndex = 0;
+
+        const getVisibleCount = () => (window.innerWidth <= 768 ? 1 : 2);
+
+        const updateInternCarousel = () => {
+            const cards = internTrack.querySelectorAll('.internship-card');
+            if (cards.length === 0) return;
+
+            const visibleCount = getVisibleCount();
+            const maxIndex = Math.max(0, cards.length - visibleCount);
+            if (internIndex > maxIndex) internIndex = maxIndex;
+            if (internIndex < 0) internIndex = 0;
+
+            const cardWidth = cards[0].getBoundingClientRect().width;
+            const gap = parseFloat(getComputedStyle(internTrack).gap) || 20;
+            const offset = internIndex * (cardWidth + gap);
+
+            internTrack.style.transform = `translateX(-${offset}px)`;
+            internPrevBtn.hidden = internIndex === 0;
+            internNextBtn.hidden = internIndex >= maxIndex;
+        };
+
+        internNextBtn.addEventListener('click', () => {
+            internIndex += 1;
+            updateInternCarousel();
         });
+
+        internPrevBtn.addEventListener('click', () => {
+            internIndex -= 1;
+            updateInternCarousel();
+        });
+
+        window.addEventListener('resize', updateInternCarousel);
+        updateInternCarousel();
     }
 
     // ==========================================================================

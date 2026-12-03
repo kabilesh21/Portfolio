@@ -600,50 +600,33 @@ button, input, textarea {
    INTERNSHIP SECTION
    ========================================================================== */
 
-.internship-row-wrapper {
+.internship-carousel {
+    --intern-gap: 20px;
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     width: 100%;
 }
 
-.internship-list {
+.internship-viewport {
     flex: 1;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    overflow: hidden;
     min-width: 0;
+    padding: 8px 2px;
 }
 
-.internship-row-wrapper.expanded .internship-list {
-    grid-template-columns: repeat(3, 1fr);
+.internship-track {
+    display: flex;
+    gap: var(--intern-gap);
+    transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
 }
 
 .internship-card {
-    width: 100%;
-    padding: 22px;
+    flex: 0 0 calc((100% - var(--intern-gap)) / 2);
+    padding: 24px;
     display: flex;
     flex-direction: column;
-}
-
-.intern-extra-card {
-    display: none;
-}
-
-.internship-row-wrapper.expanded .intern-extra-card {
-    display: flex;
-    animation: slideInInternship 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-@keyframes slideInInternship {
-    from {
-        opacity: 0;
-        transform: translateX(24px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
 }
 
 .intern-arrow-btn {
@@ -663,19 +646,15 @@ button, input, textarea {
     transition: var(--transition-fast);
 }
 
+.intern-arrow-btn[hidden] {
+    display: none;
+}
+
 .intern-arrow-btn:hover {
     background-color: var(--primary-color);
     color: #FFFFFF;
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
-}
-
-.intern-arrow-btn i {
-    transition: transform var(--transition-fast);
-}
-
-.internship-row-wrapper.expanded .intern-arrow-btn i {
-    transform: rotate(180deg);
 }
 
 .intern-header {
@@ -1574,22 +1553,15 @@ textarea.form-control {
         gap: 30px;
     }
 
-    .internship-row-wrapper {
-        flex-direction: column;
+    .internship-card {
+        flex: 0 0 100%;
+        padding: 20px;
     }
 
-    .internship-list,
-    .internship-row-wrapper.expanded .internship-list {
-        grid-template-columns: 1fr;
-        width: 100%;
-    }
-
-    .intern-arrow-btn i {
-        transform: rotate(90deg);
-    }
-
-    .internship-row-wrapper.expanded .intern-arrow-btn i {
-        transform: rotate(-90deg);
+    .intern-arrow-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.9rem;
     }
 
     .about-side {
