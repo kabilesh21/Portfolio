@@ -206,6 +206,65 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
+    // INTERNSHIP CERTIFICATE PREVIEW MODAL
+    // ==========================================================================
+    const certModal = document.getElementById('cert-modal');
+    const certModalImg = document.getElementById('cert-modal-img');
+    const certModalTitle = document.getElementById('cert-modal-title');
+    const certModalClose = document.getElementById('cert-modal-close');
+    const certModalBackdrop = document.getElementById('cert-modal-backdrop');
+    const certPreviewBtns = document.querySelectorAll('.cert-preview-btn');
+
+    if (certModal && certModalImg && certModalTitle && certPreviewBtns.length > 0) {
+        const openCertModal = (src, title) => {
+            certModalImg.src = src;
+            certModalImg.alt = title;
+            certModalTitle.textContent = title;
+            certModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeCertModal = () => {
+            certModal.hidden = true;
+            certModalImg.src = '';
+            document.body.style.overflow = '';
+        };
+
+        certPreviewBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                openCertModal(btn.dataset.certSrc, btn.dataset.certTitle);
+            });
+        });
+
+        if (certModalClose) certModalClose.addEventListener('click', closeCertModal);
+        if (certModalBackdrop) certModalBackdrop.addEventListener('click', closeCertModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !certModal.hidden) {
+                closeCertModal();
+            }
+        });
+    }
+
+    // ==========================================================================
+    // CERTIFICATION DROPDOWN (NPTEL)
+    // ==========================================================================
+    const certDropdownToggles = document.querySelectorAll('.cert-dropdown-toggle');
+    certDropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+            const card = toggle.closest('.cert-dropdown-card');
+            const listId = toggle.getAttribute('aria-controls');
+            const list = listId ? document.getElementById(listId) : null;
+            if (!card || !list) return;
+
+            const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', String(!isExpanded));
+            card.classList.toggle('open', !isExpanded);
+            list.hidden = isExpanded;
+        });
+    });
+
+    // ==========================================================================
     // CURRENT YEAR AUTO-UPDATE
     // ==========================================================================
     const yearSpan = document.getElementById('current-year');
