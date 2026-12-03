@@ -600,38 +600,91 @@ button, input, textarea {
    INTERNSHIP SECTION
    ========================================================================== */
 
-.internship-list {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+.internship-row-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
     width: 100%;
+}
+
+.internship-list {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    min-width: 0;
+}
+
+.internship-row-wrapper.expanded .internship-list {
+    grid-template-columns: repeat(3, 1fr);
 }
 
 .internship-card {
     width: 100%;
+    padding: 22px;
     display: flex;
     flex-direction: column;
 }
 
-.internship-card:nth-child(1) {
-    grid-column: 1 / span 2;
+.intern-extra-card {
+    display: none;
 }
 
-.internship-card:nth-child(2) {
-    grid-column: 3 / span 2;
+.internship-row-wrapper.expanded .intern-extra-card {
+    display: flex;
+    animation: slideInInternship 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
-.internship-card:nth-child(3) {
-    grid-column: 2 / span 2;
+@keyframes slideInInternship {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.intern-arrow-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--card-bg);
+    border: 1px solid var(--primary-color);
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition-fast);
+}
+
+.intern-arrow-btn:hover {
+    background-color: var(--primary-color);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.intern-arrow-btn i {
+    transition: transform var(--transition-fast);
+}
+
+.internship-row-wrapper.expanded .intern-arrow-btn i {
+    transform: rotate(180deg);
 }
 
 .intern-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding-bottom: 14px;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -641,22 +694,22 @@ button, input, textarea {
 }
 
 .intern-role {
-    font-size: 1.25rem;
+    font-size: 1.12rem;
     font-weight: 700;
 }
 
 .intern-company {
-    font-size: 1rem;
+    font-size: 0.94rem;
     color: var(--primary-color);
     font-weight: 500;
     margin-top: 4px;
 }
 
 .intern-duration {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: var(--text-secondary);
     background-color: var(--bg-color);
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 20px;
     border: 1px solid var(--border-color);
     font-weight: 500;
@@ -1521,14 +1574,22 @@ textarea.form-control {
         gap: 30px;
     }
 
-    .internship-list {
-        grid-template-columns: 1fr;
+    .internship-row-wrapper {
+        flex-direction: column;
     }
 
-    .internship-card:nth-child(1),
-    .internship-card:nth-child(2),
-    .internship-card:nth-child(3) {
-        grid-column: auto;
+    .internship-list,
+    .internship-row-wrapper.expanded .internship-list {
+        grid-template-columns: 1fr;
+        width: 100%;
+    }
+
+    .intern-arrow-btn i {
+        transform: rotate(90deg);
+    }
+
+    .internship-row-wrapper.expanded .intern-arrow-btn i {
+        transform: rotate(-90deg);
     }
 
     .about-side {

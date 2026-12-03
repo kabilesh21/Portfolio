@@ -301,6 +301,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================================================
+    // INTERNSHIP EXPAND ARROW (Show 3rd Internship in Row)
+    // ==========================================================================
+    const internRowWrapper = document.getElementById('internship-row-wrapper');
+    const internArrowBtn = document.getElementById('intern-arrow-btn');
+
+    if (internRowWrapper && internArrowBtn) {
+        internArrowBtn.addEventListener('click', () => {
+            const isExpanded = internRowWrapper.classList.toggle('expanded');
+            internArrowBtn.setAttribute('aria-expanded', String(isExpanded));
+            internArrowBtn.setAttribute('aria-label', isExpanded ? 'Hide third internship' : 'Show third internship');
+        });
+    }
+
+    // ==========================================================================
     // CURRENT YEAR AUTO-UPDATE
     // ==========================================================================
     const yearSpan = document.getElementById('current-year');
