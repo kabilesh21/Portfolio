@@ -601,52 +601,78 @@ button, input, textarea {
    ========================================================================== */
 
 .internship-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
     gap: 24px;
-    max-width: 860px;
-    margin: 0 auto;
+    width: 100%;
 }
 
 .internship-card {
     width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.internship-card:nth-child(1) {
+    grid-column: 1 / span 2;
+}
+
+.internship-card:nth-child(2) {
+    grid-column: 3 / span 2;
+}
+
+.internship-card:nth-child(3) {
+    grid-column: 2 / span 2;
 }
 
 .intern-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-bottom: 20px;
-    padding-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
     border-bottom: 1px solid var(--border-color);
 }
 
+.intern-header > div {
+    flex: 1;
+    min-width: 0;
+}
+
 .intern-role {
-    font-size: 1.4rem;
+    font-size: 1.25rem;
     font-weight: 700;
 }
 
 .intern-company {
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--primary-color);
     font-weight: 500;
     margin-top: 4px;
 }
 
 .intern-duration {
-    font-size: 0.9rem;
+    font-size: 0.82rem;
     color: var(--text-secondary);
     background-color: var(--bg-color);
-    padding: 6px 14px;
+    padding: 5px 12px;
     border-radius: 20px;
     border: 1px solid var(--border-color);
     font-weight: 500;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.intern-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
 }
 
 .intern-body ul {
-    margin-top: 15px;
+    margin-top: 12px;
+    margin-bottom: 16px;
 }
 
 .intern-body li {
@@ -654,7 +680,7 @@ button, input, textarea {
     padding-left: 20px;
     margin-bottom: 10px;
     color: var(--text-secondary);
-    font-size: 0.95rem;
+    font-size: 0.94rem;
 }
 
 .intern-body li::before {
@@ -673,7 +699,7 @@ button, input, textarea {
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 16px;
-    margin-top: 20px;
+    margin-top: auto;
     padding-top: 16px;
     border-top: 1px solid var(--border-color);
 }
@@ -1467,10 +1493,20 @@ textarea.form-control {
         right: auto;
     }
 
-    /* About and Contact grids */
+    /* About, Contact, and Internship grids */
     .about-grid, .contact-grid {
         grid-template-columns: 1fr;
         gap: 30px;
+    }
+
+    .internship-list {
+        grid-template-columns: 1fr;
+    }
+
+    .internship-card:nth-child(1),
+    .internship-card:nth-child(2),
+    .internship-card:nth-child(3) {
+        grid-column: auto;
     }
 
     .about-side {
@@ -1486,6 +1522,10 @@ textarea.form-control {
 @media (max-width: 480px) {
     .section {
         padding: 18px 0;
+    }
+
+    .intern-header {
+        flex-wrap: wrap;
     }
     
     .hero-name {
