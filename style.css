@@ -270,41 +270,45 @@ button, input, textarea {
 .nav-menu {
     display: flex;
     align-items: center;
-    gap: 24px;
+    gap: 12px;
 }
 
 .nav-link {
     font-family: var(--font-primary);
     font-weight: 500;
-    font-size: 1rem;
+    font-size: 0.96rem;
     color: var(--text-secondary);
     position: relative;
-    padding: 8px 0;
-}
-
-.nav-link:hover {
-    color: var(--text-color);
-}
-
-.nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background-color: var(--primary-color);
+    padding: 7px 18px;
+    border-radius: 999px;
     transition: var(--transition-fast);
 }
 
-.nav-link:hover::after,
-.nav-link.active::after {
-    width: 100%;
+.nav-link:hover {
+    color: var(--primary-color);
+    background-color: var(--primary-light);
 }
 
 .nav-link.active {
-    color: var(--text-color);
+    color: var(--primary-color);
     font-weight: 600;
+    background-color: var(--primary-light);
+}
+
+.nav-resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--primary-color);
+    background-color: var(--primary-light);
+    border: 1px solid rgba(140, 58, 26, 0.22);
+    font-weight: 600;
+}
+
+.nav-resume:hover {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #FFFFFF;
 }
 
 /* Hamburger Menu */
@@ -572,7 +576,10 @@ button, input, textarea {
 
 .project-links {
     display: flex;
-    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
     margin-top: auto;
 }
 
