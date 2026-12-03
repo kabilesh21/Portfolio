@@ -265,6 +265,42 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================================================
+    // RESUME PREVIEW MODAL
+    // ==========================================================================
+    const resumeModal = document.getElementById('resume-modal');
+    const resumeFrame = document.getElementById('resume-modal-frame');
+    const resumeClose = document.getElementById('resume-modal-close');
+    const resumeBackdrop = document.getElementById('resume-modal-backdrop');
+    const resumeTriggers = document.querySelectorAll('.resume-view-trigger');
+
+    if (resumeModal && resumeFrame && resumeTriggers.length > 0) {
+        const openResumeModal = () => {
+            resumeFrame.src = 'resume/Kabilesh_M_Resume.pdf#view=FitH';
+            resumeModal.hidden = false;
+            document.body.style.overflow = 'hidden';
+        };
+
+        const closeResumeModal = () => {
+            resumeModal.hidden = true;
+            resumeFrame.src = '';
+            document.body.style.overflow = '';
+        };
+
+        resumeTriggers.forEach(trigger => {
+            trigger.addEventListener('click', openResumeModal);
+        });
+
+        if (resumeClose) resumeClose.addEventListener('click', closeResumeModal);
+        if (resumeBackdrop) resumeBackdrop.addEventListener('click', closeResumeModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !resumeModal.hidden) {
+                closeResumeModal();
+            }
+        });
+    }
+
+    // ==========================================================================
     // CURRENT YEAR AUTO-UPDATE
     // ==========================================================================
     const yearSpan = document.getElementById('current-year');

@@ -27,9 +27,9 @@
                 <a href="index.html" class="nav-link active">Home</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="contact.html" class="nav-link">Contact</a>
-                <a href="resume/Kabilesh_M_Resume.pdf" download="Kabilesh_M_Resume.pdf" class="nav-link nav-resume">
-                    <i class="fa-solid fa-download"></i> Resume
-                </a>
+                <button type="button" class="nav-link nav-resume resume-view-trigger">
+                    <i class="fa-regular fa-file-lines"></i> Resume
+                </button>
             </nav>
 
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
@@ -107,6 +107,8 @@
                             <span class="skill-tag">HTML5</span>
                             <span class="skill-tag">CSS3</span>
                             <span class="skill-tag">JavaScript</span>
+                            <span class="skill-tag">React</span>
+                            <span class="skill-tag">FastAPI</span>
                         </div>
                     </div>
 
@@ -118,7 +120,9 @@
                         </div>
                         <div class="skills-list">
                             <span class="skill-tag">SQL</span>
-                            <span class="skill-tag">Relational Database Management Systems (RDBMS)</span>
+                            <span class="skill-tag">MySQL</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">RDBMS</span>
                         </div>
                     </div>
 
@@ -132,28 +136,12 @@
                             <span class="skill-tag">NumPy</span>
                             <span class="skill-tag">Pandas</span>
                             <span class="skill-tag">Natural Language Processing (NLP)</span>
-                            <span class="skill-tag">Text Preprocessing</span>
-                            <span class="skill-tag">Keyword Extraction</span>
-                            <span class="skill-tag">Anomaly Detection</span>
-                            <span class="skill-tag">Data Analysis</span>
-                            <span class="skill-tag">Prompt Design</span>
                             <span class="skill-tag">Generative AI</span>
                         </div>
                     </div>
 
-                    <!-- Enterprise / Low-Code -->
-                    <div class="card skills-card reveal delay-100">
-                        <div class="skills-card-header">
-                            <i class="fa-solid fa-diagram-project"></i>
-                            <h3 class="skills-card-title">Enterprise / Low-Code</h3>
-                        </div>
-                        <div class="skills-list">
-                            <span class="skill-tag">Pega</span>
-                        </div>
-                    </div>
-
                     <!-- Tools -->
-                    <div class="card skills-card reveal delay-200">
+                    <div class="card skills-card reveal delay-100">
                         <div class="skills-card-header">
                             <i class="fa-solid fa-wrench"></i>
                             <h3 class="skills-card-title">Tools</h3>
@@ -162,11 +150,13 @@
                             <span class="skill-tag">Git</span>
                             <span class="skill-tag">GitHub</span>
                             <span class="skill-tag">Visual Studio Code</span>
+                            <span class="skill-tag">Postman</span>
+                            <span class="skill-tag">Vercel</span>
                         </div>
                     </div>
 
                     <!-- CS Fundamentals -->
-                    <div class="card skills-card reveal">
+                    <div class="card skills-card reveal delay-200">
                         <div class="skills-card-header">
                             <i class="fa-solid fa-brain"></i>
                             <h3 class="skills-card-title">CS Fundamentals</h3>
@@ -201,9 +191,6 @@
                             <span class="intern-duration"><i class="fa-solid fa-calendar-days"></i> Aug 4 – Sep 3, 2026 (60 Hrs)</span>
                         </div>
                         <div class="intern-body">
-                            <p class="about-paragraph">
-                                Completed 60 hours of industry-integrated learning with hands-on exposure to workflow automation, low-code technologies, and real-world project implementation under the AICTE-collaborated National Internship Program.
-                            </p>
                             <ul>
                                 <li>Designed automated business workflows and case management solutions using Pega's low-code platform.</li>
                                 <li>Applied structured application design and workflow rules to real-world enterprise project implementation (Certificate ID: PEGA-SW-NIP-2026-480).</li>
@@ -215,8 +202,7 @@
                                     <span class="project-tag">Low-Code</span>
                                 </div>
                                 <button type="button" class="cert-preview-btn" data-cert-src="images/pega-internship.jpg" data-cert-title="Pega National Internship Program – Certificate of Completion">
-                                    <img src="images/pega-internship.jpg" alt="Pega Internship Certificate Thumbnail" class="cert-thumb">
-                                    <span><i class="fa-regular fa-eye"></i> View Certificate</span>
+                                    <i class="fa-regular fa-eye"></i> View
                                 </button>
                             </div>
                         </div>
@@ -229,12 +215,9 @@
                                 <h3 class="intern-role">FitPulse – Health Anomaly Detection Internship</h3>
                                 <div class="intern-company">Infosys Springboard 6.0 (B4-5) – Virtual Internship</div>
                             </div>
-                            <span class="intern-duration"><i class="fa-solid fa-calendar-days"></i> Oct 6, 2025 – Dec 10, 2025</span>
+                            <span class="intern-duration"><i class="fa-solid fa-calendar-days"></i> Oct 6 – Dec 10, 2025</span>
                         </div>
                         <div class="intern-body">
-                            <p class="about-paragraph">
-                                Developed a health anomaly detection solution for fitness devices to identify irregular patterns in user health data using Python-based data processing techniques.
-                            </p>
                             <ul>
                                 <li>Applied Natural Language Processing (NLP) and data engineering workflows to isolate abnormal indicators.</li>
                                 <li>Engineered processing scripts to automate outlier identification and summarize health reports.</li>
@@ -246,8 +229,7 @@
                                     <span class="project-tag">Data Processing</span>
                                 </div>
                                 <button type="button" class="cert-preview-btn" data-cert-src="images/infosys-internship.jpg" data-cert-title="Infosys Springboard 6.0 FitPulse – Certificate of Completion">
-                                    <img src="images/infosys-internship.jpg" alt="Infosys Internship Certificate Thumbnail" class="cert-thumb">
-                                    <span><i class="fa-regular fa-eye"></i> View Certificate</span>
+                                    <i class="fa-regular fa-eye"></i> View
                                 </button>
                             </div>
                         </div>
@@ -260,12 +242,9 @@
                                 <h3 class="intern-role">Full Stack Web Development Internship</h3>
                                 <div class="intern-company">Soft Nexis Technology</div>
                             </div>
-                            <span class="intern-duration"><i class="fa-solid fa-calendar-days"></i> Jun 8, 2026 – Jul 8, 2026</span>
+                            <span class="intern-duration"><i class="fa-solid fa-calendar-days"></i> Jun 8 – Jul 8, 2026</span>
                         </div>
                         <div class="intern-body">
-                            <p class="about-paragraph">
-                                Successfully completed an internship in Full Stack Web Development, contributing to project implementation with strong team coordination and attention to detail.
-                            </p>
                             <ul>
                                 <li>Built and refined web application features across frontend and backend development workflows.</li>
                                 <li>Collaborated effectively with team members on project deliverables and debugging (Certificate No.: SN1001970).</li>
@@ -278,8 +257,7 @@
                                     <span class="project-tag">JavaScript</span>
                                 </div>
                                 <button type="button" class="cert-preview-btn" data-cert-src="images/softnexis-internship.jpg" data-cert-title="Soft Nexis Technology – Internship Completed Certificate">
-                                    <img src="images/softnexis-internship.jpg" alt="Soft Nexis Technology Internship Certificate Thumbnail" class="cert-thumb">
-                                    <span><i class="fa-regular fa-eye"></i> View Certificate</span>
+                                    <i class="fa-regular fa-eye"></i> View
                                 </button>
                             </div>
                         </div>
@@ -540,6 +518,27 @@
             </div>
             <div class="cert-modal-body">
                 <img src="" alt="Internship Certificate" id="cert-modal-img">
+            </div>
+        </div>
+    </div>
+
+    <!-- Resume Preview Modal -->
+    <div class="cert-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+        <div class="cert-modal-backdrop" id="resume-modal-backdrop"></div>
+        <div class="cert-modal-content resume-modal-content">
+            <div class="cert-modal-header">
+                <h3 class="cert-modal-title" id="resume-modal-title">Resume – Kabilesh M</h3>
+                <div class="resume-modal-actions">
+                    <a href="resume/Kabilesh_M_Resume.pdf" download="Kabilesh_M_Resume.pdf" class="btn btn-primary resume-download-btn">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                    <button type="button" class="cert-modal-close" id="resume-modal-close" aria-label="Close resume preview">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="cert-modal-body resume-modal-body">
+                <iframe src="" title="Kabilesh M Resume" id="resume-modal-frame" class="resume-modal-frame"></iframe>
             </div>
         </div>
     </div>

@@ -26,9 +26,9 @@
                 <a href="index.html" class="nav-link">Home</a>
                 <a href="about.html" class="nav-link">About</a>
                 <a href="contact.html" class="nav-link active">Contact</a>
-                <a href="resume/Kabilesh_M_Resume.pdf" download="Kabilesh_M_Resume.pdf" class="nav-link nav-resume">
-                    <i class="fa-solid fa-download"></i> Resume
-                </a>
+                <button type="button" class="nav-link nav-resume resume-view-trigger">
+                    <i class="fa-regular fa-file-lines"></i> Resume
+                </button>
             </nav>
 
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
@@ -88,17 +88,17 @@
                         </div>
                     </div>
 
-                    <!-- Resume Download Card -->
+                    <!-- Resume Card -->
                     <div class="card contact-info-card">
                         <div class="contact-info-icon">
-                            <i class="fa-solid fa-file-arrow-down"></i>
+                            <i class="fa-regular fa-file-lines"></i>
                         </div>
                         <div class="contact-info-details">
                             <h4>Resume</h4>
-                            <p style="margin-bottom: 10px; font-size: 0.92rem; color: var(--text-secondary);">Download my latest resume (PDF)</p>
-                            <a href="resume/Kabilesh_M_Resume.pdf" download="Kabilesh_M_Resume.pdf" class="btn btn-primary" style="padding: 9px 20px; font-size: 0.88rem;">
-                                <i class="fa-solid fa-download"></i> Download Resume
-                            </a>
+                            <p style="margin-bottom: 10px; font-size: 0.92rem; color: var(--text-secondary);">View or download my latest resume (PDF)</p>
+                            <button type="button" class="btn btn-primary resume-view-trigger" style="padding: 9px 20px; font-size: 0.88rem;">
+                                <i class="fa-regular fa-eye"></i> View Resume
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -154,6 +154,27 @@
     <a href="#" class="back-to-top" id="back-to-top" aria-label="Back to Top">
         <i class="fa-solid fa-chevron-up"></i>
     </a>
+
+    <!-- Resume Preview Modal -->
+    <div class="cert-modal" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" hidden>
+        <div class="cert-modal-backdrop" id="resume-modal-backdrop"></div>
+        <div class="cert-modal-content resume-modal-content">
+            <div class="cert-modal-header">
+                <h3 class="cert-modal-title" id="resume-modal-title">Resume – Kabilesh M</h3>
+                <div class="resume-modal-actions">
+                    <a href="resume/Kabilesh_M_Resume.pdf" download="Kabilesh_M_Resume.pdf" class="btn btn-primary resume-download-btn">
+                        <i class="fa-solid fa-download"></i> Download
+                    </a>
+                    <button type="button" class="cert-modal-close" id="resume-modal-close" aria-label="Close resume preview">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="cert-modal-body resume-modal-body">
+                <iframe src="" title="Kabilesh M Resume" id="resume-modal-frame" class="resume-modal-frame"></iframe>
+            </div>
+        </div>
+    </div>
 
     <!-- Custom JS -->
     <script src="script.js"></script>
